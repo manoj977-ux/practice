@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Molle&family=Oswald:wght@200..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+         <nav>
+           <h2>IT SHOP</h2>
+             <ul>
+                 <li><a href="#">Home</a></li>
+                 <li><a href="#">Shope</a></li>
+                 <li><a href="#">Update</a></li>
+                 <li><a href="#">contact</a></li>
+             </ul>
+         </nav>
+        </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search..." class="search-input">
+                <button onclick="search()" class="search-button">Search</button>
+            </div>
+        
+    </header>
+    <div class="photo">
+       <div class="phtot1">
+        <img src="com.jpg" alt="">
+       </div>
+       <div class="photo2">
+        <img src="com3.jpeg" alt="">
+       </div>
+    </div>
+    <script>
+        function search() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.getElementById('itemList').getElementsByTagName('li');
+            
+            for (let i = 0; i < items.length; i++) {
+                const text = items[i].textContent.toLowerCase();
+                items[i].style.display = text.includes(input) ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>
